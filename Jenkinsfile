@@ -5,7 +5,14 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Source code is available'
+                echo 'Source code checked out from GitHub'
+            }
+        }
+
+        stage('Environment Check') {
+            steps {
+                sh 'python3 --version || true'
+                sh 'pip3 --version || true'
             }
         }
 
@@ -17,7 +24,7 @@ pipeline {
 
         stage('Test') {
             steps {
-                echo 'Tests will run here'
+                echo 'Next: execute pytest'
             }
         }
     }
